@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConnect – Result</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h2 {
+      color: #2563eb;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 25px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      background-color: #2563eb;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover { background-color: #1e40af; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 id="title">🩺 Diagnosis Result</h2>
+    <p id="message">Analyzing your symptoms...</p>
+    <button id="backBtn" class="btn">← Back</button>
+  </div>
+
+  <script>
+    // Get language and selected symptoms
+    const lang = localStorage.getItem("language") || "english";
+    const selectedSymptoms = JSON.parse(localStorage.getItem("selectedSymptoms") || "[]");
+
+    // Define symptom groups
+    const typhoidSymptoms = ["Headache", "Dehydration", "Vomitings", "Pain during urination"];
+    const viralSymptoms = ["Body pains", "Body temperature", "Vomitings", "Dry mouth"];
+
+    // Count matches
+    const countMatches = (arr, group) => arr.filter(symptom => group.includes(symptom)).length;
+
+    const typhoidCount = countMatches(selectedSymptoms, typhoidSymptoms);
+    const viralCount = countMatches(selectedSymptoms, viralSymptoms);
+
+    let diagnosis = "";
+    if (typhoidCount >= 2) {
+      diagnosis = {
+        english: "⚠ You may have Typhoid. Please consult a physician.",
+        telugu: "⚠ మీకు టైఫాయిడ్ ఉండవచ్చు. దయచేసి వైద్యుడిని సంప్రదించండి.",
+        hindi: "⚠ आपको टाइफाइड हो सकता है। कृपया चिकित्सक से परामर्श लें।"
+      };
+    } else if (viralCount >= 2) {
+      diagnosis = {
+        english: "🤒 You may have Viral Fever. Please consult a physician.",
+        telugu: "🤒 మీకు వైరల్ జ్వరం ఉండవచ్చు. దయచేసి వైద్యుడిని సంప్రదించండి.",
+        hindi: "🤒 आपको वायरल फीवर हो सकता है। कृपया चिकित्सक से परामर्श लें।"
+      };
+    } else {
+      diagnosis = {
+        english: "💧 Take rest and drink fluids frequently.",
+        telugu: "💧 విశ్రాంతి తీసుకోండి మరియు తరచుగా ద్రవాలు తీసుకోండి.",
+        hindi: "💧 आराम करें और बार-बार तरल पदार्थ पिएं।"
+      };
+    }
+
+    // Apply translation
+    document.getElementById("message").textContent = diagnosis[lang];
+
+    // Page title translations
+    const titles = {
+      english: "🩺 Diagnosis Result",
+      telugu: "🩺 నిర్ధారణ ఫలితం",
+      hindi: "🩺 निदान परिणाम"
+    };
+    document.getElementById("title").textContent = titles[lang];
+
+    // Back button (go to symptoms page)
+    const backLabels = {
+      english: "← Back",
+      telugu: "← వెనక్కి",
+      hindi: "← वापस"
+    };
+    document.getElementById("backBtn").textContent = backLabels[lang];
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "symptoms.html";
+    });
+  </script>
+</body>
+</html>

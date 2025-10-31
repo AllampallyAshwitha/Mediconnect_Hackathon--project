@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConnect – Additional Symptoms (Headache)</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+    }
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 25px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    #submitBtn { background-color: #2563eb; }
+    #submitBtn:hover { background-color: #1e40af; }
+    #backBtn { background-color: gray; }
+    #backBtn:hover { background-color: #444; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 id="title">🤕 Additional Symptoms – Headache</h2>
+    <form id="additionalForm">
+      <label><span id="nausea">Nausea</span> <input type="checkbox"></label>
+      <label><span id="vomiting">Vomiting</span> <input type="checkbox"></label>
+      <label><span id="sensitivity">Sensitivity to light and sound</span> <input type="checkbox"></label>
+      <label><span id="dizziness">Dizziness</span> <input type="checkbox"></label>
+      <label><span id="fatigue">Fatigue</span> <input type="checkbox"></label>
+      <label><span id="oneside">One-sided Headache</span> <input type="checkbox"></label>
+      <button type="submit" class="btn" id="submitBtn">Submit →</button>
+    </form>
+    <button id="backBtn" class="btn">← Back</button>
+  </div>
+
+  <script>
+    const lang = localStorage.getItem("language") || "english";
+    const translations = {
+      english:{title:"🤕 Additional Symptoms – Headache",nausea:"Nausea",vomiting:"Vomiting",sensitivity:"Sensitivity to light and sound",dizziness:"Dizziness",fatigue:"Fatigue",oneside:"One-sided Headache",submitBtn:"Submit →",backBtn:"← Back"},
+      telugu:{title:"🤕 అదనపు లక్షణాలు – తలనొప్పి",nausea:"వాంతులు రావడం",vomiting:"వాంతులు",sensitivity:"కాంతి మరియు శబ్దానికి సున్నితత్వం",dizziness:"తల తిరగడం",fatigue:"అలసట",oneside:"ఒకవైపు తలనొప్పి",submitBtn:"సమర్పించు →",backBtn:"← వెనక్కి"},
+      hindi:{title:"🤕 अतिरिक्त लक्षण – सिरदर्द",nausea:"मतली",vomiting:"उल्टी",sensitivity:"रोशनी और आवाज के प्रति संवेदनशीलता",dizziness:"चक्कर आना",fatigue:"थकान",oneside:"एक तरफ सिरदर्द",submitBtn:"जमा करें →",backBtn:"← वापस"}
+    };
+    const t=translations[lang];
+    for (let key in t) if (document.getElementById(key)) document.getElementById(key).textContent=t[key];
+    document.getElementById("submitBtn").textContent=t.submitBtn;
+    document.getElementById("backBtn").textContent=t.backBtn;
+    document.getElementById("additionalForm").addEventListener("submit", e => {
+      e.preventDefault();
+      window.location.href = "additionalQuestions.html";
+    });
+    document.getElementById("backBtn").addEventListener("click", ()=>window.location.href="symptoms.html");
+  </script>
+</body>
+</html>

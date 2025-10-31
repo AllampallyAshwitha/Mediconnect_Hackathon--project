@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConnect – Result</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h2 {
+      color: #2563eb;
+      margin-bottom: 25px;
+    }
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+    #backBtn { background-color: gray; }
+    #backBtn:hover { background-color: #444; }
+    #restartBtn { background-color: #2563eb; }
+    #restartBtn:hover { background-color: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 id="title">🩺 Your Health Result</h2>
+    <p id="resultText"></p>
+
+    <button id="backBtn" class="btn">← Back</button>
+    <button id="restartBtn" class="btn">🏠 Restart</button>
+  </div>
+
+  <script>
+    const lang = localStorage.getItem("language") || "english";
+
+    const translations = {
+      english: {
+        title: "🩺 Your Health Result",
+        typhoid: "⚠ You may have Typhoid. Please consult a physician immediately.",
+        viral: "🤒 You may have Viral Fever. Please consult a physician.",
+        mild: "😊 You seem to have mild symptoms. Take rest and drink plenty of fluids.",
+        backBtn: "← Back",
+        restartBtn: "🏠 Restart"
+      },
+      telugu: {
+        title: "🩺 మీ ఆరోగ్య ఫలితం",
+        typhoid: "⚠ మీకు టైఫాయిడ్ ఉండే అవకాశం ఉంది. దయచేసి వైద్యుడిని సంప్రదించండి.",
+        viral: "🤒 మీకు వైరల్ జ్వరం ఉండవచ్చు. దయచేసి వైద్యుడిని సంప్రదించండి.",
+        mild: "😊 మీకు స్వల్ప లక్షణాలు మాత్రమే ఉన్నాయి. విశ్రాంతి తీసుకోండి మరియు ఎక్కువ ద్రవాలు తాగండి.",
+        backBtn: "← వెనక్కి",
+        restartBtn: "🏠 తిరిగి ప్రారంభించు"
+      },
+      hindi: {
+        title: "🩺 आपका स्वास्थ्य परिणाम",
+        typhoid: "⚠ आपको टाइफाइड हो सकता है। कृपया तुरंत डॉक्टर से संपर्क करें।",
+        viral: "🤒 आपको वायरल फीवर हो सकता है। कृपया डॉक्टर से संपर्क करें।",
+        mild: "😊 आपको हल्के लक्षण हैं। आराम करें और अधिक तरल पदार्थ पिएं।",
+        backBtn: "← वापस",
+        restartBtn: "🏠 पुनः प्रारंभ करें"
+      }
+    };
+
+    const t = translations[lang];
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("backBtn").textContent = t.backBtn;
+    document.getElementById("restartBtn").textContent = t.restartBtn;
+
+    // Retrieve symptoms selected from localStorage
+    const selectedSymptoms = JSON.parse(localStorage.getItem("selectedSymptoms")) || [];
+
+    // Conditions
+    const typhoidSymptoms = ["headache", "dehydration", "vomitings", "pain during urination"];
+    const viralSymptoms = ["body pains", "body temperature", "vomitings", "dry mouth"];
+
+    // Count matches
+    const hasTyphoid = typhoidSymptoms.filter(sym => selectedSymptoms.includes(sym)).length >= 2;
+    const hasViral = viralSymptoms.filter(sym => selectedSymptoms.includes(sym)).length >= 2;
+
+    let resultText = t.mild;
+    if (hasTyphoid) resultText = t.typhoid;
+    else if (hasViral) resultText = t.viral;
+
+    document.getElementById("resultText").textContent = resultText;
+
+    // Back to additional questions
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "additionalQuestions.html";
+    });
+
+    // Restart whole flow
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "loading.html";
+    });
+  </script>
+</body>
+</html>

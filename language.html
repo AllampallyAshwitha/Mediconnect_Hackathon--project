@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediConnect – Language Selection</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .language-box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      color: #2d3436;
+      margin-bottom: 20px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #0984e3;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #74b9ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="language-box">
+    <h2>🌍 Choose Your Language</h2>
+    <button onclick="selectLanguage('english')">English</button>
+    <button onclick="selectLanguage('hindi')">हिन्दी</button>
+    <button onclick="selectLanguage('telugu')">తెలుగు</button>
+  </div>
+
+  <script>
+    function selectLanguage(lang) {
+      localStorage.setItem('language', lang);
+      // Go to the next page after language selection
+      window.location.href = "details.html";
+    }
+  </script>
+</body>
+</html>

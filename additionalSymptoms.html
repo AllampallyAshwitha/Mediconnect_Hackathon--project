@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConnect – Additional Symptoms</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+    }
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 25px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    #submitBtn { background-color: #2563eb; }
+    #submitBtn:hover { background-color: #1e40af; }
+    #backBtn { background-color: gray; }
+    #backBtn:hover { background-color: #444; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 id="title">🌡 Additional Symptoms</h2>
+
+    <form id="symptomForm">
+      <label><span id="flushing">Flushing</span> <input type="checkbox" name="symptom" value="Flushing" /></label>
+      <label><span id="headache">Headache</span> <input type="checkbox" name="symptom" value="Headache" /></label>
+      <label><span id="dehydration">Dehydration</span> <input type="checkbox" name="symptom" value="Dehydration" /></label>
+      <label><span id="urinePain">Pain during urination</span> <input type="checkbox" name="symptom" value="Pain during urination" /></label>
+      <label><span id="vomitings">Vomitings</span> <input type="checkbox" name="symptom" value="Vomitings" /></label>
+      <label><span id="dryMouth">Dry mouth</span> <input type="checkbox" name="symptom" value="Dry mouth" /></label>
+      <label><span id="bodyPains">Body pains</span> <input type="checkbox" name="symptom" value="Body pains" /></label>
+      <label><span id="bodyTemp">Body temperature</span> <input type="checkbox" name="symptom" value="Body temperature" /></label>
+
+      <button type="submit" class="btn" id="submitBtn">Submit →</button>
+    </form>
+
+    <button id="backBtn" class="btn">← Back</button>
+  </div>
+
+  <script>
+    // Retrieve selected language
+    const lang = localStorage.getItem("language") || "english";
+
+    const translations = {
+      english: {
+        title: "🌡 Additional Symptoms",
+        flushing: "Flushing",
+        headache: "Headache",
+        dehydration: "Dehydration",
+        urinePain: "Pain during urination",
+        vomitings: "Vomitings",
+        dryMouth: "Dry mouth",
+        bodyPains: "Body pains",
+        bodyTemp: "Body temperature",
+        submitBtn: "Submit →",
+        backBtn: "← Back"
+      },
+      telugu: {
+        title: "🌡 అదనపు లక్షణాలు",
+        flushing: "ముఖం ఎర్రబడటం",
+        headache: "తలనొప్పి",
+        dehydration: "నీటి లోపం",
+        urinePain: "మూత్ర విసర్జనలో నొప్పి",
+        vomitings: "వాంతులు",
+        dryMouth: "ఎండిన నోరు",
+        bodyPains: "శరీర నొప్పులు",
+        bodyTemp: "శరీర ఉష్ణోగ్రత",
+        submitBtn: "సమర్పించు →",
+        backBtn: "← వెనక్కి"
+      },
+      hindi: {
+        title: "🌡 अतिरिक्त लक्षण",
+        flushing: "चेहरे का लाल होना",
+        headache: "सिरदर्द",
+        dehydration: "निर्जलीकरण",
+        urinePain: "पेशाब में दर्द",
+        vomitings: "उल्टियां",
+        dryMouth: "मुंह का सूखना",
+        bodyPains: "शरीर में दर्द",
+        bodyTemp: "शरीर का तापमान",
+        submitBtn: "जमा करें →",
+        backBtn: "← वापस"
+      }
+    };
+
+    // Apply translations
+    const t = translations[lang];
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("flushing").textContent = t.flushing;
+    document.getElementById("headache").textContent = t.headache;
+    document.getElementById("dehydration").textContent = t.dehydration;
+    document.getElementById("urinePain").textContent = t.urinePain;
+    document.getElementById("vomitings").textContent = t.vomitings;
+    document.getElementById("dryMouth").textContent = t.dryMouth;
+    document.getElementById("bodyPains").textContent = t.bodyPains;
+    document.getElementById("bodyTemp").textContent = t.bodyTemp;
+    document.getElementById("submitBtn").textContent = t.submitBtn;
+    document.getElementById("backBtn").textContent = t.backBtn;
+
+    // Submit handler → Save selected symptoms + go to result page
+    document.getElementById("symptomForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const selected = Array.from(document.querySelectorAll('input[name="symptom"]:checked')).map(cb => cb.value);
+      localStorage.setItem("selectedSymptoms", JSON.stringify(selected));
+      window.location.href = "result.html";
+    });
+
+    // Back button → go to symptoms.html
+    document.getElementById("backBtn").addEventListener("click", () => {
+      window.location.href = "symptoms.html";
+    });
+  </script>
+</body>
+</html>

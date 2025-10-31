@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediConnect – Symptoms</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+    }
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 25px;
+    }
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #333;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    #submitBtn {
+      background-color: #2563eb;
+    }
+    #submitBtn:hover {
+      background-color: #1e40af;
+    }
+    #backBtn {
+      background-color: gray;
+    }
+    #backBtn:hover {
+      background-color: #444;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2 id="title">😷 Select Your Symptoms</h2>
+
+    <form id="symptomForm">
+      <label><span id="fever">Fever</span> <input type="checkbox" name="symptom" value="fever" /></label>
+      <label><span id="headache">Headache</span> <input type="checkbox" name="symptom" value="headache" /></label>
+      <label><span id="cold">Cold</span> <input type="checkbox" name="symptom" value="cold" /></label>
+      <label><span id="othersText">Others</span> <input type="checkbox" id="others" name="symptom" value="others" /></label>
+
+      <button type="submit" class="btn" id="submitBtn">Submit →</button>
+    </form>
+
+    <button id="backBtn" class="btn">← Back</button>
+  </div>
+
+  <script>
+    // ✅ Use saved language
+    const selectedLang = localStorage.getItem("language") || "english";
+
+    const translations = {
+      english: {
+        title: "😷 Select Your Symptoms",
+        fever: "Fever",
+        headache: "Headache",
+        cold: "Cold",
+        othersText: "Others",
+        submitBtn: "Submit →",
+        backBtn: "← Back",
+      },
+      telugu: {
+        title: "😷 మీ లక్షణాలను ఎంచుకోండి",
+        fever: "జ్వరం",
+        headache: "తలనొప్పి",
+        cold: "జలుబు",
+        othersText: "ఇతరులు",
+        submitBtn: "సమర్పించు →",
+        backBtn: "← వెనక్కి",
+      },
+      hindi: {
+        title: "😷 अपने लक्षण चुनें",
+        fever: "बुखार",
+        headache: "सिरदर्द",
+        cold: "जुकाम",
+        othersText: "अन्य",
+        submitBtn: "जमा करें →",
+        backBtn: "← वापस",
+      }
+    };
+
+    // Apply translation
+    const t = translations[selectedLang];
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("fever").textContent = t.fever;
+    document.getElementById("headache").textContent = t.headache;
+    document.getElementById("cold").textContent = t.cold;
+    document.getElementById("othersText").textContent = t.othersText;
+    document.getElementById("submitBtn").textContent = t.submitBtn;
+    document.getElementById("backBtn").textContent = t.backBtn;
+
+    // ✅ Submit logic for linking pages
+    document.getElementById("symptomForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const selected = Array.from(document.querySelectorAll('input[name="symptom"]:checked'))
+        .map(cb => cb.value);
+
+      if (selected.includes("fever")) {
+        window.location.href = "additionalSymptoms.html";
+      } else if (selected.includes("headache")) {
+        window.location.href = "additionalSymptoms1.html";
+      } else if (selected.includes("cold")) {
+        window.location.href = "additionalSymptoms2.html";
+      } else if (selected.includes("others")) {
+        window.location.href = "others.html";
+      } else {
+        alert("Please select at least one symptom!");
+      }
+    });
+
+    // ✅ Back button logic
+    document.getElementById("backBtn").addEventListener("click", function () {
+      window.location.href = "details.html";
+    });
+  </script>
+</body>
+</html>

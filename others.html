@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediConnect – Other Symptoms</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f8fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: left;
+      position: relative;
+    }
+    h2 {
+      text-align: center;
+      color: #2563eb;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    #nextBtn {
+      background-color: #2563eb;
+    }
+    #nextBtn:hover {
+      background-color: #1e40af;
+    }
+    #backBtn {
+      background-color: gray;
+    }
+    #backBtn:hover {
+      background-color: #444;
+    }
+    #langBtn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: #22c55e;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    #langBtn:hover {
+      background-color: #16a34a;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button id="langBtn">🌐 Change</button>
+    <h2 id="title">🩺 Specify Your Symptom</h2>
+    <form id="othersForm">
+      <label for="otherSymptom" id="labelSymptom">Please describe your symptom:</label>
+      <input type="text" id="otherSymptom" name="otherSymptom" placeholder="Type your symptom here..." required />
+      <button type="submit" class="btn" id="nextBtn">Next →</button>
+    </form>
+    <button id="backBtn" class="btn">← Back</button>
+  </div>
+
+  <script>
+    // ✅ Ensure language exists
+    let selectedLang = localStorage.getItem("language");
+    if (!selectedLang) {
+      // Default to English if not found
+      selectedLang = "english";
+      localStorage.setItem("language", "english");
+    }
+
+    // ✅ Translations
+    const translations = {
+      english: {
+        title: "🩺 Specify Your Symptom",
+        labelSymptom: "Please describe your symptom:",
+        placeholder: "Type your symptom here...",
+        nextBtn: "Next →",
+        backBtn: "← Back",
+        changeBtn: "🌐 Change"
+      },
+      telugu: {
+        title: "🩺 మీ లక్షణాన్ని వివరించండి",
+        labelSymptom: "దయచేసి మీ లక్షణాన్ని నమోదు చేయండి:",
+        placeholder: "ఇక్కడ మీ లక్షణాన్ని టైప్ చేయండి...",
+        nextBtn: "తదుపరి →",
+        backBtn: "← వెనక్కి",
+        changeBtn: "🌐 మార్చు"
+      },
+      hindi: {
+        title: "🩺 अपना लक्षण बताएं",
+        labelSymptom: "कृपया अपना लक्षण बताएं:",
+        placeholder: "यहाँ अपना लक्षण लिखें...",
+        nextBtn: "आगे →",
+        backBtn: "← वापस",
+        changeBtn: "🌐 बदलें"
+      }
+    };
+
+    function applyTranslation(lang) {
+      const t = translations[lang];
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("labelSymptom").textContent = t.labelSymptom;
+      document.getElementById("otherSymptom").placeholder = t.placeholder;
+      document.getElementById("nextBtn").textContent = t.nextBtn;
+      document.getElementById("backBtn").textContent = t.backBtn;
+      document.getElementById("langBtn").textContent = t.changeBtn;
+    }
+
+    // ✅ Apply current language
+    applyTranslation(selectedLang);
+
+    // ✅ Allow switching languages on the fly
+    document.getElementById("langBtn").addEventListener("click", () => {
+      if (selectedLang === "english") selectedLang = "telugu";
+      else if (selectedLang === "telugu") selectedLang = "hindi";
+      else selectedLang = "english";
+      localStorage.setItem("language", selectedLang);
+      applyTranslation(selectedLang);
+    });
+
+    // ✅ Form submission logic
+    document.getElementById("othersForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const symptom = document.getElementById("otherSymptom").value.trim();
+      if (symptom !== "") {
+        localStorage.setItem("customSymptom", symptom);
+        window.location.href = "questions.html";
+      }
+    });
+
+    // ✅ Back button
+    document.getElementById("backBtn").addEventListener("click", function() {
+      window.location.href = "symptoms.html";
+    });
+  </script>
+</body>
+</html>
